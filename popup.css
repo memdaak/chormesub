@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #17171a;
+  background: #f5f5f7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 390px;
+  min-height: 540px;
+  margin: 0;
+  background:
+    radial-gradient(circle at 100% 0, rgba(254, 44, 85, 0.12), transparent 34%),
+    #f5f5f7;
+}
+
+main { padding: 18px; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.logo {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #25f4ee, #161823 48%, #fe2c55);
+  box-shadow: 0 8px 22px rgba(22, 24, 35, 0.2);
+}
+
+h1 { margin: 0; font-size: 18px; }
+header p { margin: 3px 0 0; color: #74747b; font-size: 12px; }
+
+.card,
+.notice {
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid rgba(22, 24, 35, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 18px rgba(22, 24, 35, 0.04);
+}
+
+.notice { color: #8b3d00; background: #fff4e8; font-size: 13px; line-height: 1.55; }
+.instructions { color: #4e4e55; font-size: 13px; line-height: 1.55; }
+.step {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #161823;
+  font-weight: 700;
+}
+
+label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 650; }
+small { display: block; margin-top: 5px; color: #85858d; font-size: 11px; line-height: 1.45; font-weight: 400; }
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+input[type="checkbox"] {
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  accent-color: #fe2c55;
+}
+
+textarea,
+input[type="number"] {
+  width: 100%;
+  border: 1px solid #dedee3;
+  border-radius: 9px;
+  outline: none;
+  background: #fafafd;
+  color: #17171a;
+  font: inherit;
+}
+
+textarea { padding: 10px; resize: vertical; font-size: 12px; line-height: 1.5; }
+input[type="number"] { height: 36px; margin-top: 7px; padding: 0 9px; }
+textarea:focus, input[type="number"]:focus { border-color: #fe2c55; box-shadow: 0 0 0 3px rgba(254, 44, 85, 0.08); }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.grid label { margin: 0; }
+
+.status-line { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #a5a5ab; }
+.dot.busy { background: #ffb020; box-shadow: 0 0 0 4px rgba(255, 176, 32, 0.14); }
+.dot.ok { background: #17a673; box-shadow: 0 0 0 4px rgba(23, 166, 115, 0.12); }
+.dot.error { background: #fe2c55; box-shadow: 0 0 0 4px rgba(254, 44, 85, 0.12); }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 13px; }
+.stats div { text-align: center; }
+.stats b { display: block; font-size: 17px; }
+.stats span { display: block; margin-top: 2px; color: #85858d; font-size: 10px; }
+
+.preview { margin-top: 12px; padding-top: 10px; border-top: 1px solid #eeeeF1; }
+.preview-title { margin-bottom: 7px; color: #777780; font-size: 11px; }
+.preview-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.preview-list span { max-width: 160px; overflow: hidden; padding: 4px 7px; border-radius: 6px; background: #f1f1f4; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+button {
+  height: 42px;
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+button:hover:not(:disabled) { transform: translateY(-1px); }
+button:disabled { cursor: not-allowed; opacity: 0.42; }
+.primary { color: #fff; background: #fe2c55; }
+.secondary { color: #22232a; background: #e8e8ed; }
+.backup { color: #087f5b; background: #dff7ed; }
+.backup.done { color: #fff; background: #17a673; }
+.wide { grid-column: 1 / -1; }
+.danger { grid-column: 1 / -1; color: #fff; background: #23242a; }
+
+.footnote { margin: 12px 3px 0; color: #92929a; font-size: 10px; line-height: 1.5; text-align: center; }
+.hidden { display: none !important; }

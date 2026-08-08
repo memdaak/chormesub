@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "抖音关注清理助手",
+  "version": "0.3.0",
+  "description": "预览并限速清理抖音关注列表，可排除互关和指定用户。",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://www.douyin.com/*"],
+  "action": {
+    "default_title": "抖音关注清理助手",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.douyin.com/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

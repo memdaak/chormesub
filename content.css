@@ -1,0 +1,7 @@
+#douyin-cleaner-host {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+  right: 22px;
+  bottom: 22px;
+}

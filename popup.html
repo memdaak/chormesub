@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>抖音关注清理助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo">净</div>
+        <div>
+          <h1>关注清理助手</h1>
+          <p>先预览，再限速清理</p>
+        </div>
+      </header>
+
+      <section id="page-warning" class="notice hidden">
+        请先打开 <strong>douyin.com</strong>，登录后进入“我的关注”列表。
+      </section>
+
+      <section class="card instructions">
+        <span class="step">1</span>
+        打开自己的主页，点击“关注”，让关注列表显示在页面中。
+      </section>
+
+      <section class="card">
+        <label class="switch-row">
+          <span>
+            <strong>排除互相关注</strong>
+            <small>识别“互相关注 / 相互关注 / 朋友”状态</small>
+          </span>
+          <input id="exclude-mutual" type="checkbox" checked />
+        </label>
+
+        <label for="exclusions">永不取关的用户</label>
+        <textarea
+          id="exclusions"
+          rows="5"
+          placeholder="每行一个昵称或个人主页链接&#10;例如：张三&#10;https://www.douyin.com/user/..."
+        ></textarea>
+        <small>昵称按完整名称匹配；主页链接按用户路径匹配。</small>
+
+        <div class="grid">
+          <label>
+            本次上限
+            <input id="limit" type="number" min="1" max="1000" value="20" />
+          </label>
+          <label>
+            操作间隔（秒）
+            <input id="interval" type="number" min="2" max="30" step="0.5" value="3" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card result-card">
+        <div class="status-line">
+          <span id="status-dot" class="dot"></span>
+          <strong id="status-text">等待扫描</strong>
+        </div>
+        <div class="stats">
+          <div><b id="stat-found">0</b><span>已发现</span></div>
+          <div><b id="stat-eligible">0</b><span>可清理</span></div>
+          <div><b id="stat-excluded">0</b><span>已排除</span></div>
+          <div><b id="stat-success">0</b><span>已完成</span></div>
+        </div>
+        <div id="preview" class="preview hidden"></div>
+      </section>
+
+      <div class="actions">
+        <button id="scan" class="secondary">扫描关注列表</button>
+        <button id="export" class="backup" disabled>导出关注列表</button>
+        <button id="start" class="primary wide" disabled>确认并开始</button>
+        <button id="stop" class="danger hidden">停止任务</button>
+      </div>
+
+      <p class="footnote">导出备份为可选操作。备份可帮助重新查找用户，但不能自动恢复关注关系。</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
